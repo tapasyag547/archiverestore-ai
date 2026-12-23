@@ -1,0 +1,78 @@
+# ==============================================================================
+# ArchiveRestore AI — Pretrained Models & Checkpoints Specification
+# ==============================================================================
+
+models:
+  lama:
+    name: "LaMa (Large Mask Inpainting)"
+    description: "Resolution-robust inpainting with Fast Fourier Convolutions"
+    target_directory: "weights/lama"
+    filename: "big-lama.pt"
+    url: "https://huggingface.co/fashn-ai/LaMa/resolve/main/big-lama.pt"
+    approx_size_mb: 196.27
+    sha256: "7ba7aa7ac37a4d41fdbbeba3a2af7ead18058552997e3a3cd1a3b2210c9e6b4c"
+    code_license: "Apache 2.0"
+    weights_license: "Non-Commercial Research (Places2 dataset license / CC BY-NC 4.0)"
+    permitted_use: "Permitted for academic research, end-term evaluation and non-commercial portfolio"
+    required_for_core: true
+
+  codeformer:
+    name: "CodeFormer"
+    description: "Robust face restoration with discrete codebook prior"
+    target_directory: "weights/codeformer"
+    filename: "codeformer.pth"
+    url: "https://github.com/sczhou/CodeFormer/releases/download/v0.1.0/codeformer.pth"
+    approx_size_mb: 370
+    sha256: "45f4fb4f7c11f7c8ec1a8a25c156f7ef571d491eb93a8d11d29fa8617578fa28"
+    code_license: "S-Lab License 1.0"
+    weights_license: "Non-Commercial Research Only"
+    permitted_use: "Permitted for non-commercial academic research & education"
+    required_for_core: true
+    sub_models:
+      facexlib_detection:
+        filename: "detection_Resnet50_Final.pth"
+        url: "https://github.com/sczhou/CodeFormer/releases/download/v0.1.0/detection_Resnet50_Final.pth"
+        approx_size_mb: 109
+      facexlib_parsing:
+        filename: "parsing_bisenet.pth"
+        url: "https://github.com/sczhou/CodeFormer/releases/download/v0.1.0/parsing_bisenet.pth"
+        approx_size_mb: 53
+
+  realesrgan_x4plus:
+    name: "Real-ESRGAN x4plus"
+    description: "General super-resolution network for real-world photo degradation"
+    target_directory: "weights/realesrgan"
+    filename: "RealESRGAN_x4plus.pth"
+    url: "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
+    approx_size_mb: 67
+    sha256: "4e9d6d3765e9b3802e3b2e35e7d483cc11122ab0d8e8749a37e5cb2eb4d56f61"
+    code_license: "BSD 3-Clause"
+    weights_license: "BSD 3-Clause"
+    permitted_use: "Permitted (Permissive Open Source)"
+    required_for_core: true
+
+  realesrgan_x2plus:
+    name: "Real-ESRGAN x2plus"
+    description: "2x general super-resolution network"
+    target_directory: "weights/realesrgan"
+    filename: "RealESRGAN_x2plus.pth"
+    url: "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth"
+    approx_size_mb: 67
+    sha256: "df8a84617c669e4f04523c94511d7fcab333eb51ee787e74fe1c5ec6fae859b4"
+    code_license: "BSD 3-Clause"
+    weights_license: "BSD 3-Clause"
+    permitted_use: "Permitted (Permissive Open Source)"
+    required_for_core: false
+
+  deoldify_artistic:
+    name: "DeOldify Artistic"
+    description: "Deep exemplar B&W colorization using NoGAN"
+    target_directory: "weights/deoldify"
+    filename: "ColorizeArtistic_gen.pth"
+    url: "https://data.deepai.org/deoldify/ColorizeArtistic_gen.pth"
+    approx_size_mb: 255
+    sha256: "b10a9cf186b51e04cf4cbb233157e8fe7b469b61d436cf36034177b960573e65"
+    code_license: "MIT License"
+    weights_license: "MIT / Creative Commons (Research)"
+    permitted_use: "Permitted for academic end-term project evaluation"
+    required_for_core: false

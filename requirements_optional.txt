@@ -1,0 +1,9 @@
+# ==============================================================================
+# ArchiveRestore AI — Optional Dependencies (Colorization Engine)
+# Install ONLY if black-and-white colorization via DeOldify is enabled
+# ==============================================================================
+
+# Note: DeOldify uses fastai v1. Install in a dedicated or tested environment.
+fastai==1.0.61
+ffmpeg-python>=0.2.0
+yt-dlp

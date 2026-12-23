@@ -1,0 +1,20 @@
+{
+  "RealESRGAN_x2plus.pth": {
+    "source_url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+    "scale": 2,
+    "description": "Real-ESRGAN 2x native upscaler with pixel_unshuffle",
+    "file_size_bytes": 67061725,
+    "reference_sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+    "local_sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+    "verified": true
+  },
+  "RealESRGAN_x4plus.pth": {
+    "source_url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth",
+    "scale": 4,
+    "description": "Real-ESRGAN 4x flagship general photo upscaler",
+    "file_size_bytes": 67040989,
+    "reference_sha256": "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1",
+    "local_sha256": "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1",
+    "verified": true
+  }
+}

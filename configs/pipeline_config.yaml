@@ -1,0 +1,76 @@
+# ==============================================================================
+# ArchiveRestore AI — Pipeline Configuration
+# ==============================================================================
+
+system:
+  device: "cpu"                  # Default device: 'cpu' (fallback/native)
+  torch_num_threads: 8           # Optimized for Intel i5-1340P Performance cores
+  torch_num_interop_threads: 2
+  min_free_ram_gb: 3.0           # Minimum free RAM threshold before warning/emergency GC
+  max_image_dimension: 1500      # Long-edge clamp for intermediate stages before SR
+  log_level: "INFO"
+
+stages:
+  # ----------------------------------------------------------------------------
+  # Stage 1: Defect Detection & Inpainting
+  # ----------------------------------------------------------------------------
+  defect_detection:
+    enabled: true
+    method: "hybrid"             # 'hybrid' (OpenCV TopHat/BlackHat + Manual Canvas)
+    kernel_sizes: [3, 7, 15]     # Multi-scale morphological kernels
+    angles: [0, 45, 90, 135]     # Crack orientation angles
+    bilateral_d: 9
+    bilateral_sigma_color: 75
+    bilateral_sigma_space: 75
+    min_defect_area: 10          # Discard tiny speckle noise (pixels)
+    max_defect_area: 50000       # Prevent wiping large photo features
+
+  inpainting:
+    enabled: true
+    model_name: "lama"
+    checkpoint_file: "weights/lama/big-lama.pt"
+    pad_mod: 8                   # LaMa FFC requires dimensions divisible by 8
+
+  # ----------------------------------------------------------------------------
+  # Stage 2: Structural Contrast & Dynamic Range
+  # ----------------------------------------------------------------------------
+  enhancement:
+    enabled: false               # Optional subtle contrast enhancement
+    clahe_clip_limit: 1.2
+    clahe_tile_grid_size: [8, 8]
+
+  # ----------------------------------------------------------------------------
+  # Stage 3: Face Restoration (Identity Preserving)
+  # ----------------------------------------------------------------------------
+  face_restoration:
+    enabled: false               # OFF by default to preserve authentic identity
+    model_name: "codeformer"
+    checkpoint_file: "weights/codeformer/codeformer.pth"
+    fidelity_weight: 0.75        # w in [0.0, 1.0]; higher = closer to input identity
+    detection_model: "retinaface_resnet50"
+    upscale_factor: 1            # Keep at 1 in this stage; Real-ESRGAN handles upscaling
+    face_blend_feather_radius: 15# Soft Gaussian feathered alpha mask radius
+    face_blend_feather_sigma: 5.0
+    require_user_approval: true  # Displays face inspection panel with Accept/Reject
+
+  # ----------------------------------------------------------------------------
+  # Stage 4: Super-Resolution & Texture Upscaling
+  # ----------------------------------------------------------------------------
+  super_resolution:
+    enabled: true
+    model_name: "realesrgan"
+    variant: "RealESRGAN_x4plus" # 'RealESRGAN_x4plus' or 'RealESRGAN_x2plus'
+    scale: 4                     # 2 or 4
+    tile_size: 400               # Essential for Intel i5-1340P CPU memory cache
+    tile_pad: 10
+    pre_pad: 0
+
+  # ----------------------------------------------------------------------------
+  # Stage 5: Historical Colorization (Optional)
+  # ----------------------------------------------------------------------------
+  colorization:
+    enabled: false               # OFF by default; for black & white photographs
+    model_name: "deoldify"
+    mode: "artistic"             # 'artistic' or 'stable'
+    render_factor: 21            # Balanced saturation vs color consistency
+    lock_luminance: true         # CIE-Lab: keep Real-ESRGAN L* channel, predict a*, b*

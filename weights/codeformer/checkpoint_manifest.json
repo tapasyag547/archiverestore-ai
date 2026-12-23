@@ -1,0 +1,26 @@
+{
+  "codeformer.pth": {
+    "filename": "codeformer.pth",
+    "local_path": "weights\\codeformer\\codeformer.pth",
+    "size_bytes": 376637898,
+    "sha256": "1009e537e0c2a07d4cabce6355f53cb66767cd4b4297ec7a4a64ca4b8a5684b7",
+    "reference_sha256": "1009e537e0c2a07d4cabce6355f53cb66767cd4b4297ec7a4a64ca4b8a5684b7",
+    "status": "VERIFIED_DOWNLOADED"
+  },
+  "detection_Resnet50_Final.pth": {
+    "filename": "detection_Resnet50_Final.pth",
+    "local_path": "weights\\codeformer\\detection_Resnet50_Final.pth",
+    "size_bytes": 109497761,
+    "sha256": "6d1de9c2944f2ccddca5f5e010ea5ae64a39845a86311af6fdf30841b0a5a16d",
+    "reference_sha256": "6d1de9c2944f2ccddca5f5e010ea5ae64a39845a86311af6fdf30841b0a5a16d",
+    "status": "VERIFIED_DOWNLOADED"
+  },
+  "parsing_parsenet.pth": {
+    "filename": "parsing_parsenet.pth",
+    "local_path": "weights\\codeformer\\parsing_parsenet.pth",
+    "size_bytes": 85331193,
+    "sha256": "3d558d8d0e42c20224f13cf5a29c79eba2d59913419f945545d8cf7b72920de2",
+    "reference_sha256": "3d558d8d0e42c20224f13cf5a29c79eba2d59913419f945545d8cf7b72920de2",
+    "status": "VERIFIED_DOWNLOADED"
+  }
+}
